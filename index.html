@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0055b8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="AYSA ALFAZA — katalog kuota semua operator. Cek operator nomor Anda otomatis, bandingkan harga per GB, dan pesan lewat WhatsApp.">
+<meta property="og:title" content="AYSA ALFAZA — Katalog Kuota All Operator">
+<meta property="og:description" content="Cek operator otomatis, bandingkan harga per GB, pesan lewat WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<title>AYSA ALFAZA — Katalog Kuota All Operator</title>
+<style>
+/* ============ Design Tokens ============ */
+:root{
+  --bg-page:#f3f7fc;
+  --ink:#091a2f;
+  --text:#0f2138;
+  --text-2:#334155;
+  --muted:#5b6b80;
+  --line:#e2e8f0;
+  --line-2:#cbd5e1;
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+  --brand:#0055b8;
+  --brand-2:#0a7cff;
+  --brand-dark:#003b82;
+  --brand-soft:#e8f2ff;
+  --wa:#16a34a;
+  --wa-2:#12833b;
+  --wa-soft:#e8f9ee;
+  --amber:#b45309;
+  --amber-soft:#fff6e5;
+  --danger:#b42318;
+  --danger-soft:#fef2f2;
+  --grad:linear-gradient(135deg,#0047a8 0%,#0a7cff 100%);
+  --r-xl:24px;
+  --r-lg:18px;
+  --r-md:13px;
+  --r-sm:9px;
+  --shadow-xs:0 1px 2px rgba(9,26,47,.05);
+  --shadow-sm:0 4px 14px -4px rgba(9,26,47,.08);
+  --shadow-md:0 14px 32px -12px rgba(9,26,47,.16);
+  --shadow-lg:0 28px 64px -16px rgba(9,26,47,.32);
+  --ring:0 0 0 3px rgba(10,124,255,.26);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+/* ============ Base ============ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.55;
+  color:var(--text);
+  background:
+    radial-gradient(960px 380px at 88% -80px,#d4e7ff 0%,transparent 65%),
+    radial-gradient(720px 320px at 8% 120px,#e3f0ff 0%,transparent 60%),
+    var(--bg-page);
+  -webkit-font-smoothing:antialiased;
+}
+body.lock{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.num{font-variant-numeric:tabular-nums}
+.ico{width:18px;height:18px;flex:0 0 auto;display:block}
+
+/* ============ Header ============ */
+.site-head{
+  position:sticky;top:0;z-index:30;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:saturate(1.5) blur(16px);
+  -webkit-backdrop-filter:saturate(1.5) blur(16px);
+  border-bottom:1px solid rgba(226,232,240,.65);
+  transition:box-shadow .2s,background .2s;
+}
+.site-head.scrolled{background:rgba(255,255,255,.96);box-shadow:0 8px 24px -16px rgba(9,26,47,.25)}
+.head-in{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;color:var(--ink)}
+.logo{
+  width:40px;height:40px;flex:0 0 40px;border-radius:12px;overflow:hidden;
+  background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;
+  box-shadow:0 6px 14px -6px rgba(0,85,184,.55);
+}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand-name{font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1.15}
+.brand-name b{color:var(--brand)}
+.brand-sub{font-size:12px;color:var(--muted);font-weight:500;margin-top:1px}
+.head-right{display:flex;align-items:center;gap:8px}
+.live-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:700;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.22)}
+
+/* ============ Buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:10px 16px;border:0;border-radius:var(--r-md);
+  background:var(--brand);color:#fff;font-weight:700;font-size:13.5px;text-decoration:none;
+  box-shadow:0 6px 16px -8px rgba(0,85,184,.65);
+  transition:background .15s,transform .1s,box-shadow .15s;white-space:nowrap;
+}
+.btn:hover{background:#004699}
+.btn:active{transform:scale(.97)}
+.btn.wa{background:var(--wa);box-shadow:0 6px 16px -8px rgba(22,163,74,.7)}
+.btn.wa:hover{background:var(--wa-2)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--line-2);box-shadow:var(--shadow-xs)}
+.btn.ghost:hover{background:var(--surface-2);border-color:#94a3b8}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:12.5px;border-radius:var(--r-sm)}
+.btn.block{width:100%}
+.btn.order{
+  min-height:36px;padding:7px 14px;font-size:13px;border-radius:var(--r-sm);
+  background:var(--wa);box-shadow:0 4px 12px -6px rgba(22,163,74,.75);
+}
+.btn.order:hover{background:var(--wa-2)}
+
+/* ============ Hero & Overlapping Number Checker ============ */
+.hero-wrap{margin:16px 0 8px}
+.hero{
+  position:relative;overflow:hidden;
+  padding:24px 24px 44px;
+  border-radius:var(--r-xl);
+  background:linear-gradient(135deg,#002f66 0%,#0055b8 52%,#0a7cff 100%);
+  color:#fff;
+  box-shadow:0 20px 38px -22px rgba(0,47,102,.72);
+}
+.hero::before{
+  content:"";position:absolute;right:-60px;top:-80px;width:250px;height:250px;border-radius:50%;
+  border:36px solid rgba(255,255,255,.07);pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);pointer-events:none;
+}
+.hero-grid{
+  position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  font-size:11.5px;font-weight:700;letter-spacing:.01em;margin-bottom:10px;
+}
+.hero h1{
+  margin:0 0 6px;font-size:clamp(22px,3.6vw,31px);line-height:1.18;font-weight:800;letter-spacing:-.02em;
+}
+.hero p{margin:0;max-width:480px;font-size:14px;opacity:.92}
+.steps{
+  list-style:none;margin:0;padding:0;
+  display:flex;flex-direction:column;gap:8px;
+}
+.steps li{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:var(--r-md);
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(6px);font-size:13px;font-weight:600;
+}
+.steps i{
+  flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  background:#fff;color:var(--brand);font-style:normal;font-weight:800;font-size:12px;
+}
+
+/* Floating Checker Card */
+.checker{
+  position:relative;z-index:2;
+  margin:-26px 14px 0;padding:16px 18px;
+  border-radius:var(--r-lg);background:var(--surface);
+  border:1px solid rgba(203,213,225,.85);
+  box-shadow:var(--shadow-md);
+}
+.checker-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.checker h2{margin:0;font-size:14.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:7px}
+.checker-top small{color:var(--muted);font-size:12px;font-weight:500}
+.field{position:relative;display:flex;align-items:center}
+.field .lead{position:absolute;left:13px;color:var(--brand);pointer-events:none;display:grid;place-items:center}
+input,select,textarea{
+  width:100%;padding:12px 14px;background:var(--surface-2);color:var(--text);
+  border:1.5px solid var(--line-2);border-radius:var(--r-md);outline:0;font-weight:600;font-size:15px;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+input::placeholder,textarea::placeholder{color:#8a99ad;font-weight:500}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--brand-2);box-shadow:var(--ring)}
+#qp{padding-left:40px;padding-right:84px;font-size:16px;letter-spacing:.02em}
+#qp.has-op{border-color:#60a5fa;background:#fbfdff}
+.field-act{
+  position:absolute;right:8px;display:inline-flex;align-items:center;gap:4px;
+  min-height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);
+  background:var(--surface);color:var(--brand);font-size:12px;font-weight:700;
+  transition:background .15s;
+}
+.field-act:hover{background:var(--brand-soft);border-color:#93c5fd}
+.clear{
+  position:absolute;right:8px;width:30px;height:30px;min-height:30px;border-radius:50%;
+  border:0;background:#e2e8f0;color:var(--text-2);padding:0;font-size:12px;font-weight:700;
+  display:grid;place-items:center;
+}
+.clear:hover{background:#cbd5e1}
+.det{
+  display:inline-flex;align-items:center;gap:7px;margin-top:10px;
+  padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;
+}
+.det.warn{background:var(--amber-soft);color:var(--amber)}
+.det-ok{background:var(--wa-soft);color:var(--wa-2)}
+
+/* ============ Operator Grid ============ */
+.section-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.section-h h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.section-h span{font-size:12.5px;color:var(--muted);font-weight:600}
+.ops{
+  display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;
+  scroll-snap-type:x proximity;scrollbar-width:none;
+}
+.ops::-webkit-scrollbar{display:none}
+.op{
+  flex:0 0 auto;scroll-snap-align:start;min-width:118px;
+  display:flex;align-items:center;gap:9px;
+  padding:9px 12px 9px 9px;border-radius:var(--r-md);
+  background:var(--surface);border:1.5px solid var(--line);
+  font-weight:700;font-size:13.5px;text-align:left;color:var(--text);
+  box-shadow:var(--shadow-xs);
+  transition:border-color .15s,background .15s,box-shadow .15s,transform .1s;
+}
+.op:hover{border-color:#94a3b8;box-shadow:var(--shadow-sm)}
+.op:active{transform:scale(.98)}
+.op .dot{
+  width:32px;height:32px;flex:0 0 32px;border-radius:9px;display:grid;place-items:center;
+  background:var(--c,#0066cc);color:#fff;font-size:12px;font-weight:800;letter-spacing:-.02em;
+}
+.op small{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.2;margin-top:1px}
+.op.on{
+  background:var(--g,var(--grad));color:#fff;border-color:transparent;
+  box-shadow:0 10px 20px -10px var(--c,#0066cc);
+}
+.op.on small{color:rgba(255,255,255,.88)}
+.op.on .dot{background:rgba(255,255,255,.22)}
+
+/* ============ Toolbar & Filters ============ */
+.toolbar{
+  margin-top:12px;padding:12px;border-radius:var(--r-lg);
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-xs);
+}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.search{position:relative;display:flex;align-items:center}
+.search .lead{position:absolute;left:13px;color:var(--muted);pointer-events:none;display:grid;place-items:center}
+.search input{padding-left:38px;padding-right:42px}
+.ftog{
+  display:none;align-items:center;gap:7px;min-height:44px;padding:0 13px;
+  border-radius:var(--r-md);border:1.5px solid var(--line-2);background:var(--surface-2);
+  font-weight:700;font-size:13.5px;white-space:nowrap;
+}
+.ftog.on{border-color:#60a5fa;background:var(--brand-soft);color:var(--brand)}
+.ftog .count{
+  min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--brand);color:#fff;
+  font-size:11px;font-weight:800;display:inline-grid;place-items:center;
+}
+#sort{width:auto;min-width:225px;padding:11px 12px;font-weight:700;font-size:13.5px;cursor:pointer;appearance:auto}
+.fpanel{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;
+  padding-top:12px;border-top:1px dashed var(--line-2);
+}
+.fpanel label{display:block;font-size:12px;font-weight:700;color:var(--text-2);margin:0 0 5px}
+.fpanel select{padding:10px 12px;font-size:13.5px}
+
+.active{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ach{
+  display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 8px 4px 11px;
+  border-radius:999px;background:var(--brand-soft);color:var(--brand);border:1px solid #bfdbfe;
+  font-size:12px;font-weight:700;
+}
+.ach span{
+  width:17px;height:17px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(0,85,184,.14);font-size:10px;
+}
+.ach-all{
+  min-height:30px;padding:4px 8px;border:0;background:none;color:var(--muted);
+  font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;
+}
+
+/* ============ Duration Chips ============ */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;min-height:36px;padding:6px 13px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-2);color:var(--text-2);
+  font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:var(--shadow-xs);
+  transition:all .15s;
+}
+.chip:hover{border-color:#93c5fd;color:var(--brand)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ============ Summary Bar ============ */
+.sum{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 2px 10px}
+.sum #count{font-weight:800;font-size:14px;color:var(--ink)}
+.sum #info{font-size:12px;color:var(--muted);font-weight:500}
+
+/* ============ Ticket Package Cards ============ */
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+.card{
+  --c:#0066cc;--g:var(--grad);--ob:#e0f2fe;--ot:#0369a1;
+  position:relative;
+  display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-xs);overflow:hidden;
+  transition:border-color .18s,box-shadow .18s,transform .15s;
+}
+.card:hover{border-color:var(--c);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+/* Ticket punch notches */
+.card::before,.card::after{
+  content:"";position:absolute;left:95px;width:18px;height:18px;border-radius:50%;
+  background:var(--bg-page);border:1px solid var(--line);z-index:2;
+}
+.card::before{top:-10px}
+.card::after{bottom:-10px}
+
+.qb{
+  background:var(--g);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:14px 6px;text-align:center;position:relative;
+}
+.qv{font-size:27px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.qu{font-size:11.5px;font-weight:700;opacity:.92;margin-top:3px;letter-spacing:.03em}
+.qd{
+  font-size:10.5px;font-weight:700;margin-top:8px;padding:2px 8px;border-radius:999px;
+  background:rgba(255,255,255,.2);backdrop-filter:blur(4px);
+}
+.qv.txt{font-size:17px}
+
+.card-body{
+  min-width:0;display:flex;flex-direction:column;justify-content:space-between;
+  padding:13px 15px;border-left:1.5px dashed var(--line-2);gap:10px;
+}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:5px}
+.opp{
+  font-size:11px;font-weight:800;padding:2.5px 8px;border-radius:6px;
+  background:var(--ob);color:var(--ot);
+}
+.vp{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:11px;font-weight:800;padding:2.5px 8px;border-radius:6px;
+  background:var(--amber-soft);color:var(--amber);border:1px solid #fde68a;
+}
+.pn{
+  font-size:14.5px;font-weight:700;line-height:1.35;margin:0;
+  overflow-wrap:anywhere;color:var(--ink);
+}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px;font-size:12px;color:var(--muted);font-weight:500}
+.terms{
+  min-height:26px;padding:2px 8px;border-radius:6px;border:1px solid #fcd34d;
+  background:var(--amber-soft);color:var(--amber);font-size:11.5px;font-weight:700;
+}
+.terms-d{
+  grid-column:1/-1;margin:0;padding:10px 14px;
+  background:#fffbeb;border-top:1px dashed #fcd34d;
+  font-size:12.5px;color:#78350f;line-height:1.5;
+}
+
+.card-foot{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  padding-top:9px;border-top:1px solid #f1f5f9;
+}
+.price-box{display:flex;flex-direction:column;gap:1px}
+.promo{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.pd{background:#fee2e2;color:var(--danger);padding:1px 5px;border-radius:4px;font-weight:800;font-size:10px}
+.promo s{color:#94a3b8}
+.price{font-size:18px;font-weight:800;color:var(--brand);white-space:nowrap;letter-spacing:-.02em;line-height:1.15}
+.unit{font-size:11.5px;color:var(--muted);font-weight:600}
+
+.empty{
+  grid-column:1/-1;text-align:center;padding:36px 20px;color:var(--muted);
+  background:var(--surface);border:1.5px dashed var(--line-2);border-radius:var(--r-lg);
+}
+.empty p{margin:0 0 14px;font-size:14.5px}
+.empty .btn{margin:0 auto}
+
+/* Skeleton */
+.sk{background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%);background-size:800px 100%;animation:sh 1.3s infinite linear;border-radius:8px}
+@keyframes sh{0%{background-position:-400px 0}100%{background-position:400px 0}}
+.card.sk-card{box-shadow:none;cursor:default;transform:none}
+
+.more{display:flex;justify-content:center;margin:18px 0 6px}
+
+/* ============ Partner Section ============ */
+.partner{
+  margin:30px 0 16px;padding:20px;border-radius:var(--r-xl);
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-xs);
+}
+.partner h2{margin:0;font-size:16.5px;font-weight:800;color:var(--ink)}
+.partner>p{margin:4px 0 14px;font-size:13.5px;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pt{
+  padding:16px;border-radius:var(--r-lg);background:var(--brand-soft);
+  border:1px solid #bfdbfe;display:flex;flex-direction:column;gap:6px;
+}
+.pt.d{background:var(--wa-soft);border-color:#bbf7d0}
+.pt .eb{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--brand)}
+.pt.d .eb{color:var(--wa-2)}
+.pt h3{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+.pt p{margin:0 0 6px;font-size:13px;color:var(--text-2);flex:1}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap}
+.areas{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.areas button{
+  min-height:36px;padding:6px 13px;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--line-2);color:var(--text-2);font-size:12.5px;font-weight:700;
+}
+.areas button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.clearfeat{margin-top:12px}
+
+.note{
+  margin:14px 0 28px;padding:14px 16px;border-radius:var(--r-lg);
+  background:var(--surface);border:1px solid var(--line);
+  display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--text-2);
+}
+.note .ic{
+  flex:0 0 34px;height:34px;border-radius:10px;background:var(--brand-soft);color:var(--brand);
+  display:grid;place-items:center;
+}
+.note strong{display:block;color:var(--ink);margin-bottom:2px;font-size:13.5px}
+.ns{background:#fff7ed;border:1px solid #fed7aa;border-radius:var(--r-md);padding:12px;margin:16px 0}
+
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 44px}
+
+/* ============ Order Modal ============ */
+.modal{
+  position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;
+  background:rgba(9,26,47,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.dlg{
+  position:relative;width:min(100%,460px);max-height:92vh;overflow-y:auto;
+  background:var(--surface);border-radius:var(--r-xl);padding:22px;
+  box-shadow:var(--shadow-lg);
+}
+.dlg h2{margin:0 0 3px;font-size:19px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.dlg .lede{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.xc{
+  position:absolute;right:14px;top:14px;width:34px;height:34px;min-height:34px;border-radius:50%;
+  background:var(--surface-2);color:var(--text-2);border:1px solid var(--line);padding:0;
+  font-size:14px;font-weight:700;display:grid;place-items:center;
+}
+.xc:hover{background:#e2e8f0}
+.sumc{
+  background:var(--surface-2);border:1.5px dashed var(--line-2);border-radius:var(--r-lg);
+  padding:14px;margin-bottom:6px;
+}
+.sumc .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sumc .code{font-size:11.5px;color:var(--muted);font-weight:600}
+.sumc .nm{font-weight:800;font-size:15px;margin:8px 0 4px;line-height:1.35;color:var(--ink)}
+.sumc .mt{font-size:12.5px;color:var(--muted)}
+.sumc .pr{
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.sumc .pr span{font-size:13px;color:var(--muted);font-weight:600}
+.sumc .pr strong{font-size:20px;font-weight:800;color:var(--brand)}
+.dlg label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px;color:var(--text-2)}
+#target{padding-right:76px;font-size:16px;letter-spacing:.02em}
+.chipph{
+  margin-top:8px;min-height:34px;padding:6px 12px;border-radius:999px;
+  background:var(--brand-soft);border:1px solid #bfdbfe;color:var(--brand);font-size:12.5px;font-weight:700;
+}
+.perr{min-height:18px;font-size:12.5px;font-weight:700;margin:6px 0 0;color:var(--danger);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.perr.ok{color:var(--wa-2)}
+.perr.warn{color:var(--amber)}
+.sw-op{
+  padding:3px 9px;border-radius:999px;border:1px solid #f59e0b;background:#fff;
+  color:var(--amber);font-size:11.5px;font-weight:800;
+}
+.qnotes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.qnote{
+  padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);
+  color:var(--text-2);font-size:11.5px;font-weight:600;
+}
+.qnote:hover{border-color:#93c5fd;color:var(--brand);background:var(--brand-soft)}
+.acts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.help{color:var(--muted);font-size:12px;margin:12px 0 0;text-align:center}
+
+/* ============ Toast & Back to Top ============ */
+.toast{
+  position:fixed;left:50%;bottom:24px;z-index:1000;transform:translate(-50%,16px);
+  background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:700;
+  box-shadow:0 14px 30px -10px rgba(9,26,47,.5);opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#up{
+  position:fixed;right:18px;bottom:22px;z-index:15;width:44px;height:44px;min-height:44px;border-radius:50%;
+  background:var(--ink);color:#fff;border:0;padding:0;display:grid;place-items:center;
+  box-shadow:0 10px 22px -8px rgba(9,26,47,.5);
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;
+}
+#up.show{opacity:1;pointer-events:auto;transform:none}
+
+/* ============ Responsive ============ */
+@media(min-width:760px){
+  .ops{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));overflow:visible}
+  .op{min-width:0;padding:9px 8px}
+  .op .dot{width:28px;height:28px;flex-basis:28px;font-size:11px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{grid-template-columns:110px minmax(0,1fr)}
+  .card::before,.card::after{left:101px}
+}
+@media(max-width:759px){
+  .hero-grid{grid-template-columns:1fr;gap:14px}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .steps li{flex-direction:column;align-items:flex-start;gap:5px;padding:8px 10px;font-size:12px}
+  .hero{padding:20px 18px 38px}
+  .checker{margin:-24px 8px 0;padding:14px}
+  .ops{margin:0 -18px;padding:2px 18px 8px;scroll-padding-left:18px}
+  .bar{grid-template-columns:minmax(0,1fr) auto}
+  #sort{grid-column:1/-1;width:100%;min-width:0}
+  .ftog{display:inline-flex}
+  .fpanel{grid-template-columns:1fr 1fr;display:none}
+  .fpanel.open{display:grid}
+  #type{grid-column:1/-1}
+  .modal{align-items:end;padding:0}
+  .dlg{width:100%;max-height:90vh;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+}
+@media(max-width:520px){
+  .wrap{padding:0 14px}
+  .live-pill{display:none}
+  .brand-name{font-size:15.5px}
+  .brand-sub{font-size:11px}
+  .head-cta{padding:0 12px}
+  .hero h1{font-size:21px}
+  .hero p{font-size:13px}
+  .card{grid-template-columns:86px minmax(0,1fr)}
+  .card::before,.card::after{left:77px}
+  .qb{padding:12px 4px}
+  .qv{font-size:22px}
+  .qv.txt{font-size:15px}
+  .card-body{padding:11px 12px;gap:8px}
+  .pn{font-size:13.5px}
+  .price{font-size:16px}
+  .btn.order{padding:6px 11px;font-size:12.5px;min-height:34px}
+  .pgrid{grid-template-columns:1fr}
+  .toolbar{padding:10px}
+  .toast{bottom:82px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="AYSA ALFAZA beranda">
+      <div class="logo"><img src="./icons/icon-192.png" alt="" onerror="this.parentNode.textContent='AA'"></div>
+      <div>
+        <div class="brand-name">AYSA <b>ALFAZA</b></div>
+        <div class="brand-sub">Katalog Kuota All Operator</div>
+      </div>
+    </a>
+    <div class="head-right">
+      <span class="live-pill" id="liveStatus"><span class="live-dot" aria-hidden="true"></span><span>Katalog Online</span></span>
+      <a class="btn wa head-cta" href="https://wa.me/6285971811921" target="_blank" rel="noopener noreferrer" aria-label="Hubungi admin lewat WhatsApp">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+        <span class="lbl">Admin WA</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p class="ns">Katalog membutuhkan JavaScript. Aktifkan JavaScript atau <a href="https://wa.me/6285971811921">hubungi admin lewat WhatsApp</a>.</p></noscript>
+
+  <div class="hero-wrap">
+    <section class="hero" aria-labelledby="hero-t">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-badge">⚡ Deteksi Operator Otomatis · Harga Transparan</span>
+          <h1 id="hero-t">Cari kuota termurah untuk nomor Anda</h1>
+          <p>Ketik atau tempel nomor HP, operator langsung dikenali. Bandingkan harga per GB dan pesan cepat via WhatsApp.</p>
+        </div>
+        <ol class="steps" aria-label="Cara memesan">
+          <li><i>1</i><span>Masukkan / tempel nomor</span></li>
+          <li><i>2</i><span>Bandingkan & pilih paket</span></li>
+          <li><i>3</i><span>Konfirmasi ke WhatsApp</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="checker" aria-labelledby="chk-t">
+      <div class="checker-top">
+        <h2 id="chk-t">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Cek operator nomor tujuan
+        </h2>
+        <small>Otomatis memfilter paket yang sesuai</small>
+      </div>
+      <div class="field">
+        <span class="lead" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <label class="sr" for="qp">Nomor HP</label>
+        <input id="qp" type="tel" inputmode="numeric" autocomplete="off" placeholder="08xx-xxxx-xxxx" maxlength="16">
+        <button type="button" id="qpPaste" class="field-act" aria-label="Tempel nomor dari clipboard">Tempel</button>
+        <button type="button" id="qpClear" class="clear" hidden aria-label="Hapus nomor">✕</button>
+      </div>
+      <div id="det" class="det" hidden role="status"></div>
+    </section>
+  </div>
+
+  <div class="section-h">
+    <h2>Pilih operator</h2>
+    <span id="opSummary">Semua operator</span>
+  </div>
+  <div id="ops" class="ops" role="group" aria-label="Pilih operator"></div>
+
+  <section class="toolbar" aria-label="Cari dan urutkan paket">
+    <div class="bar">
+      <div class="search">
+        <span class="lead" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <label class="sr" for="search">Cari paket</label>
+        <input id="search" type="search" placeholder="Cari kuota, mis. 10 GB atau 30 hari" autocomplete="off">
+        <button type="button" id="sClear" class="clear" hidden aria-label="Hapus pencarian">✕</button>
+      </div>
+      <button type="button" id="ftog" class="ftog" aria-expanded="false" aria-controls="fpanel">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        Filter <span id="fbadge" class="count" hidden>0</span>
+      </button>
+      <label class="sr" for="sort">Urutkan</label>
+      <select id="sort">
+        <option value="recommended">Urutkan: Rekomendasi</option>
+        <option value="value">Harga per GB termurah</option>
+        <option value="cheap">Harga termurah</option>
+        <option value="large">Kuota terbesar</option>
+        <option value="long">Masa aktif terlama</option>
+      </select>
+    </div>
+
+    <div id="fpanel" class="fpanel">
+      <div>
+        <label for="price">Rentang harga</label>
+        <select id="price">
+          <option value="all">Semua harga</option>
+          <option value="25000">Maks. Rp25.000</option>
+          <option value="50000">Maks. Rp50.000</option>
+          <option value="100000">Maks. Rp100.000</option>
+          <option value="100001">Di atas Rp100.000</option>
+        </select>
+      </div>
+      <div>
+        <label for="quota">Kuota minimal</label>
+        <select id="quota">
+          <option value="0">Semua kuota</option>
+          <option value="1">Minimal 1 GB</option>
+          <option value="5">Minimal 5 GB</option>
+          <option value="10">Minimal 10 GB</option>
+          <option value="20">Minimal 20 GB</option>
+          <option value="50">Minimal 50 GB</option>
+        </select>
+      </div>
+      <div>
+        <label for="type">Jenis paket</label>
+        <select id="type">
+          <option value="standard">Paket umum</option>
+          <option value="all">Termasuk paket bersyarat</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="active" class="active" hidden aria-live="polite"></div>
+  </section>
+
+  <div id="chips" class="chips" role="group" aria-label="Filter masa aktif"></div>
+
+  <div class="sum">
+    <span id="count" aria-live="polite">Memuat katalog…</span>
+    <span id="info"></span>
+  </div>
+
+  <div id="cards" class="cards"></div>
+  <div class="more"><button type="button" id="more" class="btn ghost" hidden>Tampilkan lebih banyak</button></div>
+
+  <section class="partner" id="partner" aria-labelledby="ph">
+    <h2 id="ph">Mitra untuk paket khusus</h2>
+    <p>Paket Akrab dan XL Spesial Harian juga tersedia di katalog ini. Anda bisa melihat stok lengkapnya di mitra kami, ALMIDA STORE.</p>
+    <div class="pgrid">
+      <div class="pt">
+        <span class="eb">Paket bulanan</span>
+        <h3>Paket Akrab</h3>
+        <p>Kuota bersama untuk keluarga, dengan harga lebih hemat.</p>
+        <div class="pbtns">
+          <button type="button" class="btn sm" data-feat="akrab">Lihat di katalog</button>
+          <a class="btn sm ghost" href="https://cek-area.github.io/almida-store/" target="_blank" rel="noopener noreferrer">Buka ALMIDA ↗</a>
+        </div>
+      </div>
+      <div class="pt d">
+        <span class="eb">Paket harian</span>
+        <h3>XL Spesial Harian</h3>
+        <p>Masa aktif singkat, cocok untuk kebutuhan sehari-hari.</p>
+        <div class="pbtns">
+          <button type="button" class="btn sm wa" data-feat="daily">Lihat di katalog</button>
+          <a class="btn sm ghost" href="https://cek-area.github.io/almida-store/" target="_blank" rel="noopener noreferrer">Buka ALMIDA ↗</a>
+        </div>
+      </div>
+    </div>
+    <div id="areas" class="areas" role="group" aria-label="Pilih area Paket Akrab" hidden>
+      <button type="button" data-area="0" aria-pressed="true">Semua area</button>
+      <button type="button" data-area="1" aria-pressed="false">Area 1</button>
+      <button type="button" data-area="2" aria-pressed="false">Area 2</button>
+      <button type="button" data-area="3" aria-pressed="false">Area 3</button>
+      <button type="button" data-area="4" aria-pressed="false">Area 4</button>
+    </div>
+    <button type="button" id="clearFeat" class="btn ghost sm clearfeat" hidden></button>
+  </section>
+
+  <div class="note">
+    <div class="ic" aria-hidden="true">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    </div>
+    <div>
+      <strong>Sebelum memesan</strong>
+      Harga dan ketersediaan bisa berubah sewaktu-waktu. Pastikan nomor tujuan dan jenis paket sudah sesuai. Admin AYSA ALFAZA siap membantu konfirmasi.
+    </div>
+  </div>
+</main>
+
+<!-- Modal konfirmasi pesanan -->
+<div id="modal" class="modal" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <button type="button" id="mc" class="xc" aria-label="Tutup">✕</button>
+    <h2 id="mt">Konfirmasi pesanan</h2>
+    <p class="lede">Periksa detail paket, lalu kirim ke admin lewat WhatsApp.</p>
+    <div id="sum" class="sumc"></div>
+    <label for="target">Nomor tujuan paket</label>
+    <div class="field">
+      <input id="target" type="tel" inputmode="numeric" autocomplete="tel" placeholder="08xx-xxxx-xxxx" maxlength="16">
+      <button type="button" id="targetPaste" class="field-act" aria-label="Tempel nomor tujuan">Tempel</button>
+    </div>
+    <button type="button" id="saved" class="chipph" hidden></button>
+    <div id="perr" class="perr" role="alert"></div>
+    <label for="note">Catatan (opsional)</label>
+    <div class="qnotes" aria-label="Pilihan catatan cepat">
+      <button type="button" class="qnote" data-qnote="Mohon cek area nomor tujuan">+ Cek area dulu</button>
+      <button type="button" class="qnote" data-qnote="Mohon cek masa aktif kartu">+ Cek masa aktif</button>
+      <button type="button" class="qnote" data-qnote="Mohon diproses segera">+ Proses cepat</button>
+    </div>
+    <textarea id="note" rows="2" maxlength="180" placeholder="Tulis catatan tambahan jika perlu…"></textarea>
+    <div class="acts">
+      <button type="button" id="send" class="btn wa block">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+        Kirim ke WhatsApp
+      </button>
+      <button type="button" id="copy" class="btn ghost block">Salin format pesanan</button>
+    </div>
+    <p class="help">Pesanan diproses setelah admin mengonfirmasi ketersediaan dan pembayaran.</p>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<button type="button" id="up" aria-label="Kembali ke atas" title="Kembali ke atas">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+<footer>© AYSA ALFAZA · Pemesanan lewat WhatsApp · Mitra: ALMIDA STORE</footer>
+
+<script>
+const CFG={p:'aysa-alfaza',k:'AIzaSyBZht1cTG__sVLhP8T-6jRctG8MeOGJ7Qw',wa:'6285971811921',ck:'aysa_catalog_v2',pk:'aysa_last_phone'};
+const OP=['Telkomsel','Indosat','XL','AXIS','Tri','Smartfren','by.U'];
+const TH={
+  Semua:{c:'#0055b8',g:'linear-gradient(135deg,#0047a8,#0a7cff)',b:'#e8f2ff',t:'#0055b8',short:'ALL'},
+  Telkomsel:{c:'#e11d48',g:'linear-gradient(135deg,#e11d48,#be123c)',b:'#ffe4e6',t:'#be123c',short:'TSEL'},
+  Indosat:{c:'#d97706',g:'linear-gradient(135deg,#f59e0b,#d97706)',b:'#fef3c7',t:'#b45309',short:'IM3'},
+  XL:{c:'#0284c7',g:'linear-gradient(135deg,#0055b8,#0a7cff)',b:'#e0f2fe',t:'#0369a1',short:'XL'},
+  AXIS:{c:'#7c3aed',g:'linear-gradient(135deg,#7c3aed,#6d28d9)',b:'#ede9fe',t:'#6d28d9',short:'AXIS'},
+  Tri:{c:'#db2777',g:'linear-gradient(135deg,#db2777,#be185d)',b:'#fce7f3',t:'#be185d',short:'3'},
+  Smartfren:{c:'#e11d48',g:'linear-gradient(135deg,#f43f5e,#be123c)',b:'#ffe4e6',t:'#be123c',short:'SF'},
+  'by.U':{c:'#0891b2',g:'linear-gradient(135deg,#06b6d4,#0e7490)',b:'#cffafe',t:'#0e7490',short:'by.U'}
+};
+const PREFIX={
+  Telkomsel:['0811','0812','0813','0821','0822','0823','0852','0853'],
+  'by.U':['0851'],
+  Indosat:['0814','0815','0816','0855','0856','0857','0858'],
+  XL:['0817','0818','0819','0859','0877','0878'],
+  AXIS:['0831','0832','0833','0838'],
+  Tri:['0895','0896','0897','0898','0899'],
+  Smartfren:['0881','0882','0883','0884','0885','0886','0887','0888','0889']
+};
+const LEGACY=/topping|aplikasi|unlimited|malam|game|streaming|youtube|viu|netflix|spotify|tiktok|sosmed|chat|lokal|regional|zona|kuota belajar|edukasi|byu cetak|voucher|cetak|inject|promo khusus/i;
+const DEF_TERMS='Paket bersyarat: dapat berlaku khusus area atau zona tertentu, aplikasi tertentu, atau nomor terpilih. Admin akan mengecek kecocokan nomor tujuan sebelum pembayaran.';
+const PRICE_LABEL={'25000':'Maks. Rp25.000','50000':'Maks. Rp50.000','100000':'Maks. Rp100.000','100001':'Di atas Rp100.000'};
+const DAYS=[0,1,2,3,5,7,14,28,30];
+
+const $=id=>document.getElementById(id);
+const money=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const safe=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{
+  if(typeof v==='number') return Number.isFinite(v)?v:NaN;
+  if(typeof v!=='string') return NaN;
+  const c=v.replace(/[^\d.]/g,'');
+  if(!c) return NaN;
+  return /^\d{1,3}(\.\d{3})+$/.test(c)?Number(c.replace(/\./g,'')):Number(c);
+};
+const normOp=raw=>{
+  const s=String(raw||'').trim(), l=s.toLowerCase();
+  if(['telkomsel','tsel'].includes(l)) return 'Telkomsel';
+  if(['indosat','im3','isat'].includes(l)) return 'Indosat';
+  if(['xl','xl axiata'].includes(l)) return 'XL';
+  if(l==='axis') return 'AXIS';
+  if(['tri','3','three'].includes(l)) return 'Tri';
+  if(['smartfren','sf'].includes(l)) return 'Smartfren';
+  if(['by.u','byu','by u'].includes(l)) return 'by.U';
+  return s;
+};
+const normPhone=raw=>{
+  let d=String(raw||'').replace(/\D/g,'');
+  if(d.startsWith('62')&&d.length>=4) d='0'+d.slice(2);
+  return d.slice(0,13);
+};
+const fmtPhone=raw=>{const d=normPhone(raw);return [d.slice(0,4),d.slice(4,8),d.slice(8,13)].filter(Boolean).join('-');};
+const detectOp=raw=>{
+  const c=normPhone(raw);
+  if(c.length<4) return null;
+  const pre=c.slice(0,4);
+  for(const [op,list] of Object.entries(PREFIX)) if(list.includes(pre)) return op;
+  return null;
+};
+const isStd=p=>{
+  if(p.type) return p.type==='standard';
+  return p.category==='Paket Akrab'||p.category==='XL Spesial Harian'||(!p.restricted&&!LEGACY.test(p.name+' '+p.category));
+};
+const fmtGb=n=>n.toLocaleString('id-ID',{maximumFractionDigits:1});
+
+let P=[], IDX=new Map(), loading=true, errMsg='', syncing=false, updatedAt=0, sel=null, lastTrig=null;
+const st={op:'Semua',days:0,feat:'all',area:0,shown:24,auto:false,last:null};
+
+/* ---------- Filter & render ---------- */
+function list(){
+  const q=$('search').value.trim().toLowerCase();
+  const pv=$('price').value, qv=Number($('quota').value), tv=$('type').value;
+  return P.filter(p=>
+    !p.hidden &&
+    (st.op==='Semua'||p.operator===st.op) &&
+    (!st.days||p.days===st.days) &&
+    (tv==='all'||isStd(p)) &&
+    (st.feat==='all'||(st.feat==='akrab'
+      ? p.category==='Paket Akrab'&&(!st.area||p.area===st.area)
+      : p.category==='XL Spesial Harian')) &&
+    (pv==='all'||(pv==='100001'?p.price>100000:p.price<=Number(pv))) &&
+    p.gb>=qv &&
+    `${p.name} ${p.id} ${p.gb} ${p.operator} ${p.category} ${p.days} hari`.toLowerCase().includes(q)
+  );
+}
+function sortList(L){
+  const s=$('sort').value;
+  const f = s==='cheap' ? (a,b)=>a.price-b.price
+    : s==='value' ? (a,b)=>{
+        const ra=a.gb>0?a.price/a.gb:Infinity;
+        const rb=b.gb>0?b.price/b.gb:Infinity;
+        return ra-rb||a.price-b.price;
+      }
+    : s==='large' ? (a,b)=>b.gb-a.gb||a.price-b.price
+    : s==='long' ? (a,b)=>b.days-a.days||a.price-b.price
+    : (a,b)=>(+isStd(b)-+isStd(a))||a.days-b.days||a.price/Math.max(a.gb,1)-b.price/Math.max(b.gb,1);
+  return L.sort(f);
+}
+function bestIds(L){
+  const g={};
+  for(const p of L){
+    if(p.gb<3||!isStd(p)) continue;
+    const r=p.price/p.gb;
+    if(!g[p.days]) g[p.days]={n:0,r:Infinity,id:null};
+    g[p.days].n++;
+    if(r<g[p.days].r){g[p.days].r=r;g[p.days].id=p.id;}
+  }
+  const s=new Set();
+  for(const k in g) if(g[k].n>=2) s.add(g[k].id);
+  return s;
+}
+function card(p,best){
+  const t=TH[p.operator]||TH.Semua;
+  const hasP=p.promoActive&&p.originalPrice>p.price;
+  const disc=hasP?Math.round((1-p.price/p.originalPrice)*100):0;
+  const cond=!isStd(p);
+  const unit=p.gb>0?money(p.price/p.gb)+' / GB':'';
+  const qty=p.gb>0
+    ? `<span class="qv num">${fmtGb(p.gb)}</span><span class="qu">GB</span>`
+    : `<span class="qv txt">Paket</span>`;
+  return `<article class="card" data-id="${safe(p.id)}" style="--c:${t.c};--g:${t.g};--ob:${t.b};--ot:${t.t}">
+    <div class="qb">${qty}<span class="qd">${p.days} hari</span></div>
+    <div class="card-body">
+      <div>
+        <div class="tags"><span class="opp">${safe(p.operator)}</span>${best?`<span class="vp" title="Harga per GB terendah untuk masa aktif ${p.days} hari">★ Paling hemat</span>`:''}</div>
+        <h3 class="pn">${safe(p.name)}</h3>
+        <div class="meta">
+          <span>Masa aktif ${p.days} hari</span>
+          ${p.category==='Paket Akrab'?`<span>· Area ${safe(p.area||'?')}</span>`:''}
+          ${cond?'<button type="button" class="terms" aria-expanded="false">Cek syarat ▾</button>':''}
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="price-box">
+          ${hasP?`<div class="promo">${disc>=5?`<span class="pd">-${disc}%</span>`:''}<s>${money(p.originalPrice)}</s></div>`:''}
+          <div class="price num">${money(p.price)}</div>
+          ${unit?`<div class="unit num">${unit}</div>`:''}
+        </div>
+        <button type="button" class="btn order" aria-label="Pesan ${safe(p.name)}">Pesan →</button>
+      </div>
+    </div>
+    ${cond?`<div class="terms-d" hidden>${safe(p.description||DEF_TERMS)}</div>`:''}
+  </article>`;
+}
+function skeleton(){
+  $('cards').innerHTML=Array.from({length:6},()=>`<div class="card sk-card" aria-hidden="true">
+    <div class="qb" style="background:#e2e8f0"><div class="sk" style="width:54px;height:26px;margin:0 auto 8px"></div><div class="sk" style="width:42px;height:12px;margin:0 auto"></div></div>
+    <div class="card-body">
+      <div><div class="sk" style="width:32%;height:12px;margin-bottom:8px"></div><div class="sk" style="height:15px;margin-bottom:6px"></div><div class="sk" style="width:50%;height:11px"></div></div>
+      <div class="card-foot"><div class="sk" style="width:88px;height:20px"></div><div class="sk" style="width:82px;height:34px;border-radius:9px"></div></div>
+    </div>
+  </div>`).join('');
+}
+function updBadge(){
+  let n=0;
+  if($('price').value!=='all') n++;
+  if($('quota').value!=='0') n++;
+  if($('type').value!=='standard') n++;
+  $('fbadge').textContent=n;
+  $('fbadge').hidden=!n;
+  $('ftog').classList.toggle('on',n>0);
+}
+function renderOps(){
+  const counts={Semua:0};
+  for(const op of OP) counts[op]=0;
+  for(const p of P){
+    if(p.hidden) continue;
+    counts.Semua++;
+    if(counts[p.operator]!==undefined) counts[p.operator]++;
+  }
+  $('opSummary').textContent=loading?'Memuat operator…':`${counts.Semua.toLocaleString('id-ID')} total paket`;
+  $('ops').innerHTML=['Semua',...OP].map(op=>{
+    const t=TH[op], on=op===st.op;
+    const label=op==='Semua'?'Semua':op;
+    const sub=loading?'…':`${counts[op]||0} paket`;
+    return `<button type="button" class="op${on?' on':''}" aria-pressed="${on}" data-op="${safe(op)}" style="--c:${t.c};--g:${t.g}">
+      <span class="dot" aria-hidden="true">${safe(t.short)}</span>
+      <span>${safe(label)}<small>${sub}</small></span>
+    </button>`;
+  }).join('');
+}
+function renderChips(){
+  $('chips').innerHTML=DAYS.map(d=>
+    `<button type="button" class="chip${d===st.days?' on':''}" aria-pressed="${d===st.days}" data-d="${d}">${d?d+' hari':'Semua masa aktif'}</button>`).join('');
+}
+function renderActive(){
+  const f=[];
+  if(st.op!=='Semua') f.push({k:'op',t:st.op});
+  if(st.days) f.push({k:'days',t:st.days+' hari'});
+  if($('price').value!=='all') f.push({k:'price',t:PRICE_LABEL[$('price').value]});
+  if($('quota').value!=='0') f.push({k:'quota',t:'Min. '+$('quota').value+' GB'});
+  if($('type').value!=='standard') f.push({k:'type',t:'Termasuk paket bersyarat'});
+  if(st.feat!=='all') f.push({k:'feat',t:st.feat==='akrab'?'Paket Akrab':'XL Spesial Harian'});
+  const q=$('search').value.trim();
+  if(q) f.push({k:'search',t:'“'+q+'”'});
+  $('active').innerHTML=f.map(x=>
+    `<button type="button" class="ach" data-k="${x.k}" aria-label="Hapus filter ${safe(x.t)}">${safe(x.t)}<span aria-hidden="true">✕</span></button>`
+  ).join('')+(f.length>1?`<button type="button" class="ach-all" data-k="all">Hapus semua</button>`:'');
+  $('active').hidden=!f.length;
+}
+function render(){
+  renderOps(); renderChips(); updBadge(); renderActive();
+  $('areas').hidden=st.feat!=='akrab';
+  $('areas').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.area===st.area)));
+  $('clearFeat').hidden=st.feat==='all';
+  $('clearFeat').textContent='✕ Hapus filter: '+(st.feat==='akrab'?'Paket Akrab':'XL Spesial Harian');
+
+  if(loading){ $('count').textContent='Memuat katalog…'; $('info').textContent=''; $('more').hidden=true; skeleton(); return; }
+  if(errMsg&&!P.length){
+    $('count').textContent='Katalog belum bisa dimuat'; $('info').textContent=''; $('more').hidden=true;
+    $('cards').innerHTML=`<div class="empty"><p>Koneksi ke katalog gagal (${safe(errMsg)}). Periksa koneksi internet, lalu coba lagi.</p><button type="button" class="btn" id="retry">Coba muat lagi</button></div>`;
+    return;
+  }
+
+  const L=sortList(list()), best=bestIds(L);
+  $('count').textContent=`${L.length.toLocaleString('id-ID')} paket ditemukan`;
+  $('info').textContent=syncing?'Menyinkronkan data…':(updatedAt?'Diperbarui pukul '+new Date(updatedAt).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'');
+  $('cards').innerHTML=L.length
+    ? L.slice(0,st.shown).map(p=>card(p,best.has(p.id))).join('')
+    : `<div class="empty"><p>Tidak ada paket yang cocok dengan filter ini. Coba kurangi filter atau aktifkan paket bersyarat.</p><button type="button" class="btn ghost" id="reset">Atur ulang semua filter</button></div>`;
+  const rest=L.length-st.shown;
+  $('more').hidden=rest<=0;
+  $('more').textContent=`Tampilkan ${Math.min(24,rest)} paket lagi`;
+}
+function resetFilters(){
+  Object.assign(st,{op:'Semua',days:0,feat:'all',area:0,shown:24,auto:false,last:null});
+  $('search').value=''; $('sClear').hidden=true;
+  $('price').value='all'; $('quota').value='0'; $('type').value='standard';
+  render();
+}
+
+/* ---------- Katalog: data & cache ---------- */
+const dv=v=>{
+  if(!v||typeof v!=='object') return null;
+  if('stringValue' in v) return v.stringValue;
+  if('integerValue' in v) return Number(v.integerValue);
+  if('doubleValue' in v) return Number(v.doubleValue);
+  if('booleanValue' in v) return !!v.booleanValue;
+  if('nullValue' in v) return null;
+  if('timestampValue' in v) return v.timestampValue;
+  if('arrayValue' in v) return (v.arrayValue.values||[]).map(dv);
+  if('mapValue' in v) return df(v.mapValue.fields||{});
+  return null;
+};
+const df=f=>Object.fromEntries(Object.entries(f||{}).map(([k,v])=>[k,dv(v)]));
+
+function setCatalog(items,ts,save){
+  P=items.map(p=>({
+    id:String(p.id||''), operator:normOp(p.operator), name:String(p.name||''),
+    days:num(p.days)||0, gb:num(p.gb)||0, category:String(p.category||''),
+    type:typeof p.type==='string'?p.type:null,
+    restricted:!!p.restricted, hidden:!!p.hidden,
+    price:num(p.price), area:num(p.area)||0,
+    originalPrice:num(p.originalPrice)||0, promoActive:!!p.promoActive,
+    description:p.description?String(p.description):''
+  })).filter(p=>p.id&&p.operator&&Number.isFinite(p.price)&&p.price>0);
+  IDX=new Map(P.map(p=>[p.id,p]));
+  loading=false; errMsg=''; updatedAt=ts;
+  if(save&&P.length){ try{ localStorage.setItem(CFG.ck,JSON.stringify({ts,items:P})); }catch(e){} }
+  render();
+}
+async function errText(r){
+  try{ const j=await r.json(); const e=Array.isArray(j)?j[0]?.error:j?.error; return e?.message||('HTTP '+r.status); }
+  catch(e){ return 'HTTP '+r.status; }
+}
+async function load(){
+  syncing=true; if(P.length) render();
+  const ctl=new AbortController();
+  const tm=setTimeout(()=>ctl.abort(),10000);
+  try{
+    const r=await fetch(`https://firestore.googleapis.com/v1/projects/${CFG.p}/databases/(default)/documents:runQuery?key=${CFG.k}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      signal:ctl.signal,
+      body:JSON.stringify({structuredQuery:{from:[{collectionId:'products'}],where:{fieldFilter:{field:{fieldPath:'active'},op:'EQUAL',value:{booleanValue:true}}}}})
+    });
+    clearTimeout(tm);
+    if(!r.ok) throw new Error(await errText(r));
+    const rows=await r.json();
+    const docs=(Array.isArray(rows)?rows:[])
+      .filter(x=>x.document&&x.document.fields)
+      .map(x=>({...df(x.document.fields), id:x.document.name.split('/').pop()}));
+    syncing=false;
+    setCatalog(docs,Date.now(),true);
+  }catch(err){
+    clearTimeout(tm); syncing=false;
+    console.error('Katalog gagal dimuat:',err);
+    if(!P.length){
+      loading=false;
+      errMsg=err.name==='AbortError'?'koneksi timeout 10 detik':(err.message||'gagal terhubung');
+    }
+    render();
+  }
+}
+
+/* ---------- Deteksi nomor & Tempel ---------- */
+function syncPhoneInput(raw){
+  const v=fmtPhone(raw);
+  $('qp').value=v;
+  $('qpClear').hidden=!v;
+  $('qpPaste').hidden=!!v;
+  const d=detectOp(v), b=$('det');
+  if(d){
+    b.hidden=false;
+    b.className='det det-ok';
+    b.textContent='✓ Operator terdeteksi: '+d;
+    b.style.background=TH[d].b; b.style.color=TH[d].t;
+    $('qp').classList.add('has-op');
+    if(d!==st.last){
+      st.last=d; st.op=d; st.auto=true; st.feat='all'; st.area=0; st.shown=24;
+      render();
+    }
+  }else{
+    b.hidden=true; b.style.background=''; b.style.color='';
+    $('qp').classList.remove('has-op');
+    st.last=null;
+    if(st.auto){ st.op='Semua'; st.auto=false; st.shown=24; render(); }
+  }
+}
+$('qp').addEventListener('input',e=>syncPhoneInput(e.target.value));
+$('qpClear').onclick=()=>{ syncPhoneInput(''); $('qp').focus(); };
+$('qpPaste').onclick=async()=>{
+  try{
+    const txt=await navigator.clipboard.readText();
+    const clean=normPhone(txt);
+    if(!clean){ toast('Clipboard tidak berisi nomor HP.'); return; }
+    syncPhoneInput(clean);
+    toast('Nomor ditempel');
+  }catch(e){
+    $('qp').focus();
+    toast('Tekan lama kolom nomor lalu pilih Tempel.');
+  }
+};
+
+/* ---------- Pencarian & kontrol ---------- */
+let dt;
+$('search').addEventListener('input',()=>{
+  $('sClear').hidden=!$('search').value;
+  clearTimeout(dt);
+  dt=setTimeout(()=>{ st.shown=24; render(); },160);
+});
+$('sClear').onclick=()=>{ $('search').value=''; $('sClear').hidden=true; st.shown=24; render(); $('search').focus(); };
+$('ftog').onclick=()=>{
+  const open=$('fpanel').classList.toggle('open');
+  $('ftog').setAttribute('aria-expanded',String(open));
+};
+['sort','type','price','quota'].forEach(id=>$(id).addEventListener('change',()=>{ st.shown=24; render(); }));
+
+$('ops').onclick=e=>{
+  const b=e.target.closest('[data-op]'); if(!b) return;
+  Object.assign(st,{op:b.dataset.op,auto:false,last:null,feat:'all',area:0,shown:24});
+  render();
+};
+$('chips').onclick=e=>{
+  const b=e.target.closest('[data-d]'); if(!b) return;
+  st.days=+b.dataset.d; st.shown=24; render();
+};
+$('more').onclick=()=>{ st.shown+=24; render(); };
+
+$('active').onclick=e=>{
+  const b=e.target.closest('[data-k]'); if(!b) return;
+  const k=b.dataset.k;
+  if(k==='all') return resetFilters();
+  if(k==='op'){ st.op='Semua'; st.auto=false; st.last=null; }
+  if(k==='days') st.days=0;
+  if(k==='price') $('price').value='all';
+  if(k==='quota') $('quota').value='0';
+  if(k==='type') $('type').value='standard';
+  if(k==='feat'){ st.feat='all'; st.area=0; }
+  if(k==='search'){ $('search').value=''; $('sClear').hidden=true; }
+  st.shown=24; render();
+};
+
+function setFeat(k){
+  Object.assign(st,{feat:k,area:0,op:'Semua',days:0,auto:false,last:null,shown:24});
+  $('search').value=''; $('sClear').hidden=true;
+  $('type').value='all'; $('price').value='all'; $('quota').value='0';
+  render();
+  $('count').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('partner').onclick=e=>{ const b=e.target.closest('[data-feat]'); if(b) setFeat(b.dataset.feat); };
+$('areas').onclick=e=>{
+  const b=e.target.closest('[data-area]'); if(!b) return;
+  st.area=+b.dataset.area; st.shown=24; render();
+};
+$('clearFeat').onclick=()=>setFeat('all');
+
+$('cards').onclick=e=>{
+  if(e.target.closest('#reset')) return resetFilters();
+  if(e.target.closest('#retry')){ errMsg=''; loading=true; render(); return load(); }
+  const cardEl=e.target.closest('.card[data-id]'); if(!cardEl) return;
+  const p=IDX.get(cardEl.dataset.id); if(!p) return;
+  const order=e.target.closest('.order');
+  if(order) return openOrder(p,order);
+  const t=e.target.closest('.terms');
+  if(t){
+    const d=cardEl.querySelector('.terms-d');
+    const open=d.hidden;
+    d.hidden=!open;
+    t.setAttribute('aria-expanded',String(open));
+    t.textContent=open?'Tutup syarat ▴':'Cek syarat ▾';
+  }
+};
+
+/* ---------- Toast ---------- */
+let tt;
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2300);
+}
+
+/* ---------- Modal pesanan ---------- */
+function savedPhone(){
+  try{ return normPhone(localStorage.getItem(CFG.pk)||''); }catch(e){ return ''; }
+}
+function checkMatch(){
+  const e=$('perr');
+  e.className='perr'; e.innerHTML='';
+  if(!sel) return;
+  const d=detectOp($('target').value);
+  if(!d) return;
+  if(d===sel.operator){
+    e.classList.add('ok'); e.textContent=`✓ Nomor sesuai dengan operator ${d}`;
+  }else{
+    e.classList.add('warn');
+    e.innerHTML=`<span>Nomor ini terdeteksi ${safe(d)}, sedangkan paket ini untuk ${safe(sel.operator)}.</span><button type="button" class="sw-op" data-swop="${safe(d)}">Lihat paket ${safe(d)}</button>`;
+  }
+}
+$('perr').onclick=e=>{
+  const b=e.target.closest('[data-swop]'); if(!b) return;
+  const op=b.dataset.swop;
+  closeOrder();
+  syncPhoneInput($('target').value);
+  Object.assign(st,{op,auto:false,last:null,feat:'all',area:0,shown:24});
+  render();
+  $('ops').scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+function openOrder(p,trigger){
+  sel=p; lastTrig=trigger;
+  const t=TH[p.operator]||TH.Semua;
+  $('sum').innerHTML=`
+    <div class="row1">
+      <span class="opp" style="background:${t.b};color:${t.t}">${safe(p.operator)}</span>
+      <span class="code">Kode ${safe(p.id)}</span>
+    </div>
+    <div class="nm">${safe(p.name)}</div>
+    <div class="mt">Kuota ${p.gb>0?fmtGb(p.gb)+' GB':'paket'} · Masa aktif ${p.days} hari${p.category==='Paket Akrab'?' · Area '+safe(p.area||'?'):''}</div>
+    <div class="pr"><span>Total pembayaran</span><strong class="num">${money(p.price)}</strong></div>`;
+  $('note').value='';
+  $('perr').className='perr'; $('perr').innerHTML='';
+
+  const q=normPhone($('qp').value);
+  $('target').value=q.length>=4?fmtPhone(q):'';
+
+  const sp=savedPhone(), chip=$('saved');
+  if(/^08\d{8,11}$/.test(sp)&&sp!==q){
+    chip.hidden=false; chip.textContent='Pakai nomor terakhir: '+fmtPhone(sp); chip.dataset.v=sp;
+  }else chip.hidden=true;
+
+  checkMatch();
+  $('modal').hidden=false;
+  document.body.classList.add('lock');
+  $('target').focus();
+}
+function closeOrder(){
+  $('modal').hidden=true;
+  document.body.classList.remove('lock');
+  sel=null;
+  if(lastTrig) lastTrig.focus();
+}
+$('target').addEventListener('input',e=>{ e.target.value=fmtPhone(e.target.value); checkMatch(); });
+$('targetPaste').onclick=async()=>{
+  try{
+    const txt=await navigator.clipboard.readText();
+    const clean=normPhone(txt);
+    if(!clean){ toast('Clipboard tidak berisi nomor HP.'); return; }
+    $('target').value=fmtPhone(clean);
+    checkMatch();
+    toast('Nomor tujuan ditempel');
+  }catch(e){
+    $('target').focus();
+    toast('Tekan lama kolom nomor lalu pilih Tempel.');
+  }
+};
+$('saved').onclick=()=>{ $('target').value=fmtPhone($('saved').dataset.v); $('saved').hidden=true; checkMatch(); };
+document.querySelectorAll('[data-qnote]').forEach(btn=>{
+  btn.onclick=()=>{
+    const add=btn.dataset.qnote;
+    const cur=$('note').value.trim();
+    if(cur.includes(add)) return;
+    $('note').value=(cur?cur+'. '+add:add).slice(0,180);
+  };
+});
+$('mc').onclick=closeOrder;
+$('modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeOrder(); });
+document.addEventListener('keydown',e=>{
+  if($('modal').hidden) return;
+  if(e.key==='Escape') return closeOrder();
+  if(e.key==='Tab'){
+    const f=[...$('modal').querySelectorAll('button,input,textarea')].filter(x=>!x.hidden&&!x.disabled);
+    if(!f.length) return;
+    const first=f[0], last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+function buildMsg(){
+  const n=normPhone($('target').value);
+  if(!/^08\d{8,11}$/.test(n)){
+    $('perr').className='perr';
+    $('perr').textContent='Masukkan nomor Indonesia yang valid, diawali 08 (10–13 digit).';
+    $('target').focus();
+    return null;
+  }
+  try{ localStorage.setItem(CFG.pk,n); }catch(e){}
+  const p=sel, note=$('note').value.trim();
+  return `Halo AYSA ALFAZA! 👋
+Saya ingin memesan paket data:
+
+Operator: ${p.operator}
+Paket: ${p.name}
+Kode: ${p.id}
+Kuota: ${p.gb} GB
+Masa aktif: ${p.days} hari${p.category==='Paket Akrab'?`
+Area: ${p.area}`:''}
+Harga: ${money(p.price)}
+Nomor tujuan: ${n}${note?`
+Catatan: ${note}`:''}
+
+Mohon konfirmasi ketersediaan, kecocokan paket, dan pembayaran. Terima kasih!`;
+}
+$('send').onclick=()=>{
+  const m=buildMsg(); if(!m) return;
+  const a=document.createElement('a');
+  a.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m);
+  a.target='_blank'; a.rel='noopener noreferrer';
+  document.body.appendChild(a); a.click(); a.remove();
+  closeOrder();
+};
+$('copy').onclick=async()=>{
+  const m=buildMsg(); if(!m) return;
+  let ok=false;
+  try{ await navigator.clipboard.writeText(m); ok=true; }
+  catch(e){
+    const t=document.createElement('textarea');
+    t.value=m; t.style.position='fixed'; t.style.opacity='0';
+    document.body.appendChild(t); t.select();
+    ok=document.execCommand('copy'); t.remove();
+  }
+  toast(ok?'Format pesanan tersalin. Tempel di WhatsApp.':'Gagal menyalin, coba lagi.');
+};
+
+/* ---------- Header & tombol kembali ke atas ---------- */
+const head=$('head'), up=$('up');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  head.classList.toggle('scrolled',y>8);
+  up.classList.toggle('show',y>480);
+},{passive:true});
+up.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+/* ---------- Service worker ---------- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').then(r=>r.update()).catch(()=>{});
+  });
+}
+
+/* ---------- Inisialisasi ---------- */
+try{
+  const c=JSON.parse(localStorage.getItem(CFG.ck)||'null');
+  if(c&&Array.isArray(c.items)&&c.items.length) setCatalog(c.items,c.ts||0,false);
+}catch(e){}
+render();
+load();
+</script>
+</body>
+</html>
